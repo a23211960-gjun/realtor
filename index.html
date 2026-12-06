@@ -1,182 +1,73 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-<meta charset="utf-8">
+<html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>房仲 AI 助理</title>
+<title>房仲 AI 助理・專屬邀請卡</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap">
 <style>
-:root{--bg:#f3f4f6;--panel:#fff;--ink:#14202f;--mute:#667385;--line:#dde1e7;--navy:#0f1b2d;--on-navy:#f2ede2;--gold:#b8935a;--chip-on:#0f1b2d;--chip-on-ink:#f2ede2;--hl:#f6e7c4;--hl-ink:#5d4210;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a121d;--panel:#111d2e;--ink:#ece8df;--mute:#93a0b2;--line:#25354b;--navy:#060c14;--gold:#cfab72;--chip-on:#cfab72;--chip-on-ink:#0a121d;--hl:#4a3a18;--hl-ink:#f3d994;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0a121d;--panel:#111d2e;--ink:#ece8df;--mute:#93a0b2;--line:#25354b;--navy:#060c14;--gold:#cfab72;--chip-on:#cfab72;--chip-on-ink:#0a121d;--hl:#4a3a18;--hl-ink:#f3d994;color-scheme:dark}
-*{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.7}
-header{background:var(--navy);color:var(--on-navy);padding:26px 18px 30px;border-bottom:2px solid var(--gold)}
-.in{max-width:1080px;margin:0 auto}
-h1{font-family:"Noto Serif TC",Georgia,"PMingLiU",serif;font-weight:700;font-size:2.1rem;line-height:1.35;letter-spacing:.06em;margin:18px 0 0;white-space:nowrap}
-.brand{display:flex;align-items:center;gap:10px;font-family:"Noto Serif TC",Georgia,serif;font-size:.95rem;letter-spacing:.14em;color:var(--gold)}
-.brand i{width:10px;height:10px;background:var(--gold);display:block;transform:rotate(45deg)}
-.steps{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 20px;padding:0;list-style:none;color:#b9b3a4;font-size:.86rem}
-.steps b{color:var(--gold);font-weight:700;margin-right:5px}
-.pl{font-size:.8rem;color:#8794a8;margin:0 0 8px}
-header p.lead{margin:12px 0 14px;color:#c9c3b4;font-size:1rem;max-width:34em}
-.prof{display:flex;flex-wrap:wrap;gap:10px}
-.prof input{flex:1 1 180px;font:inherit;font-size:.9rem;padding:8px 12px;background:transparent;color:var(--on-navy);border:1px solid #3a4a62;border-radius:2px}
-.prof input::placeholder{color:#8794a8}
-.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin:22px 0 0}
-.tabs button{font:inherit;white-space:nowrap;padding:12px 16px;background:none;border:0;border-bottom:3px solid transparent;color:var(--mute);cursor:pointer;font-weight:500}
-.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--gold);font-weight:700}
-.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;margin-top:20px;align-items:start}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:20px}
-h2{font-family:"Noto Serif TC",Georgia,serif;font-size:1.2rem;margin:0 0 2px}
-.d{color:var(--mute);font-size:.88rem;margin:0 0 6px}
-.grp{margin-top:16px}
-.grp>b{display:block;font-size:.86rem;margin-bottom:7px}
-.chips{display:flex;flex-wrap:wrap;gap:7px}
-.chip{font:inherit;font-size:.88rem;padding:6px 13px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;cursor:pointer}
-.chip:hover{border-color:var(--gold)}
-.chip[aria-pressed="true"]{background:var(--chip-on);color:var(--chip-on-ink);border-color:var(--chip-on)}
-.chip.o{border-style:dashed}
-.oth{margin-top:8px;width:100%;font:inherit;padding:8px 10px;border:1px solid var(--gold);border-radius:2px;background:var(--bg);color:var(--ink)}
-textarea{width:100%;min-height:110px;resize:vertical;font:inherit;padding:10px;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink);margin-top:2px}
-.out{position:sticky;top:12px}
-pre{white-space:pre-wrap;word-break:break-word;margin:12px 0;padding:14px;background:var(--bg);border:1px solid var(--line);border-radius:2px;font:inherit;font-size:.88rem;max-height:56vh;overflow:auto;line-height:1.75}
-mark{background:var(--hl);color:var(--hl-ink);padding:0 3px}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-.row label{font-size:.88rem;display:flex;gap:6px;align-items:center}
-.btn{font:inherit;font-weight:700;padding:10px 24px;border:1px solid var(--gold);background:var(--navy);color:var(--on-navy);border-radius:2px;cursor:pointer;letter-spacing:.08em}
-.btn.g{background:transparent;color:var(--mute);border-color:var(--line);font-weight:400;padding:10px 14px}
-#t{color:var(--gold);font-size:.88rem;min-height:1.3em}
-.tip{margin-top:16px;color:var(--mute);font-size:.84rem;border-top:1px solid var(--line);padding-top:12px}
-.ai{margin-top:14px;padding-top:14px;border-top:1px solid var(--gold)}
-.ai h3{font-family:"Noto Serif TC",Georgia,serif;font-size:.95rem;margin:0 0 10px;letter-spacing:.06em}
-.ai .tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:8px}
-.ai a{display:flex;align-items:center;gap:11px;padding:9px 12px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);text-decoration:none;transition:border-color .15s,transform .15s}
-.ai a:hover{border-color:var(--gold);transform:translateY(-1px)}
-.ai .bd{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:50%;background:#fff;color:#111;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
-.ai .bd svg{width:20px;height:20px}
-.ai .nm{display:flex;flex-direction:column;font-weight:700;font-size:.92rem;line-height:1.3}
-.ai .nm small{font-weight:400;font-size:.74rem;color:var(--mute)}
-:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-@media(max-width:820px){.grid{grid-template-columns:1fr}.out{position:static}h1{font-size:1.5rem}}
-</style>
-</head>
-<body>
-<header><div class="in">
-  <div class="brand"><i></i>房仲 AI 助理工作台</div>
-  <h1>成交，從更好的溝通開始</h1>
-  <p class="lead">帶看、議價、屋主開發，點選條件就能組出專屬提示詞，您只需要最後把關。</p>
-  <ul class="steps"><li><b>1</b>選場景</li><li><b>2</b>點選條件</li><li><b>3</b>複製貼到 AI</li></ul>
-  <p class="pl">我的資料（自動帶入提示詞，下次開啟仍保留）</p>
-  <div class="prof">
-    <input id="pn" placeholder="姓名／公司" aria-label="姓名或公司">
-    <input id="pa" placeholder="主力商圈（例：西屯、北屯）" aria-label="主力商圈">
-  </div>
-</div></header>
-<div class="in" style="padding:0 18px 60px">
-  <div class="tabs" id="tabs" role="tablist"></div>
-  <div class="grid">
-    <section class="card">
-      <h2 id="ti"></h2><p class="d" id="de"></p>
-      <div id="gs"></div>
-      <div class="grp"><b id="tl"></b><textarea id="tx"></textarea></div>
-    </section>
-    <section class="card out">
-      <h2>完成的提示詞</h2>
-      <pre id="pre"></pre>
-      <div class="row">
-        <label><input type="checkbox" id="core" checked> 附上核心提示詞</label>
-        <span><button class="btn g" id="rs">重設</button> <button class="btn" id="cp">複製</button></span>
-      </div>
-      <div id="t" role="status"></div>
-      <div class="ai" id="ai"><h3>貼到你慣用的 AI</h3><div class="tl"><a href="https://claude.ai/new" target="_blank" rel="noopener noreferrer"><span class="bd"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z" fill="#D97757" fill-rule="nonzero"></path></svg></span><span class="nm">Claude<small>Anthropic</small></span></a><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer"><span class="bd"><svg aria-hidden="true" focusable="false" fill="currentColor" fill-rule="evenodd" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z"></path></svg></span><span class="nm">ChatGPT<small>OpenAI</small></span></a><a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer"><span class="bd"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="#3186FF"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-0-_R_0_)"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-1-_R_0_)"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-2-_R_0_)"></path><defs><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-gemini-0-_R_0_" x1="7" x2="11" y1="15.5" y2="12"><stop stop-color="#08B962"></stop><stop offset="1" stop-color="#08B962" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-gemini-1-_R_0_" x1="8" x2="11.5" y1="5.5" y2="11"><stop stop-color="#F94543"></stop><stop offset="1" stop-color="#F94543" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-gemini-2-_R_0_" x1="3.5" x2="17.5" y1="13.5" y2="12"><stop stop-color="#FABC12"></stop><stop offset=".46" stop-color="#FABC12" stop-opacity="0"></stop></linearGradient></defs></svg></span><span class="nm">Gemini<small>Google</small></span></a><a href="https://copilot.microsoft.com/" target="_blank" rel="noopener noreferrer"><span class="bd"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16.295 5.29l-0.242 0.986h-2.32c-1.721 0-3.22 1.197-3.638 2.902l-2.101 8.593H3.798c-2.44 0-4.229-2.342-3.637-4.761l2.106-8.612c0.557-2.274 2.556-3.87 4.85-3.87h5.54c2.44 0 4.23 2.343 3.638 4.761" fill="url(#lobe-icons-copilot-0-_R_0_)"></path><path d="M16.295 5.29l-0.242 0.986h-2.32c-1.721 0-3.22 1.197-3.638 2.902l-2.101 8.593H3.798c-2.44 0-4.229-2.342-3.637-4.761l2.106-8.612c0.557-2.274 2.556-3.87 4.85-3.87h5.54c2.44 0 4.23 2.343 3.638 4.761" fill="url(#lobe-icons-copilot-1-_R_0_)"></path><path d="M7.752 18.758l0.242-0.986h2.321c1.72 0 3.22-1.197 3.637-2.903l2.102-8.593h4.196c2.439 0 4.228 2.343 3.637 4.762l-2.107 8.611c-0.556 2.274-2.555 3.87-4.85 3.87h-5.54c-2.44 0-4.229-2.342-3.638-4.761" fill="url(#lobe-icons-copilot-2-_R_0_)"></path><path d="M7.752 18.758l0.242-0.986h2.321c1.72 0 3.22-1.197 3.637-2.903l2.102-8.593h4.196c2.439 0 4.228 2.343 3.637 4.762l-2.107 8.611c-0.556 2.274-2.555 3.87-4.85 3.87h-5.54c-2.44 0-4.229-2.342-3.638-4.761" fill="url(#lobe-icons-copilot-3-_R_0_)"></path><defs><radialGradient cx="0" cy="0" gradientTransform="matrix(-9.77133 19.8405 38.9403 15.7727 12.674 0.587)" gradientUnits="userSpaceOnUse" id="lobe-icons-copilot-0-_R_0_" r="1"><stop offset=".25" stop-color="#109df2"></stop><stop offset=".72" stop-color="#aad445"></stop><stop offset=".97" stop-color="#ffd400"></stop></radialGradient><radialGradient cx="0" cy="0" gradientTransform="matrix(-9.94414 20.7959 24.6537 12.5336 21.948 4.756)" gradientUnits="userSpaceOnUse" id="lobe-icons-copilot-2-_R_0_" r="1"><stop offset=".07" stop-color="#8c48ff"></stop><stop offset=".5" stop-color="#f2598a"></stop><stop offset=".9" stop-color="#ffb152"></stop></radialGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-copilot-1-_R_0_" x1="8.275" x2="8.177" y1="0.534" y2="17.776"><stop stop-color="#3dcbff"></stop><stop offset=".25" stop-color="#0588f7" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-copilot-3-_R_0_" x1="15.839" x2="15.829" y1="5.211" y2="9.907"><stop offset=".06" stop-color="#f8adfa"></stop><stop offset=".71" stop-color="#a86edd" stop-opacity="0"></stop></linearGradient></defs></svg></span><span class="nm">Copilot<small>Microsoft</small></span></a><a href="https://www.meta.ai/" target="_blank" rel="noopener noreferrer"><span class="bd"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6.897 4h-.024l-.031 2.615h.022c1.715 0 3.046 1.357 5.94 6.246l.175.297.012.02 1.62-2.438-.012-.019a48.763 48.763 0 00-1.098-1.716 28.01 28.01 0 00-1.175-1.629C10.413 4.932 8.812 4 6.896 4z" fill="url(#lobe-icons-meta-0-_R_0_)"></path><path d="M6.873 4C4.95 4.01 3.247 5.258 2.02 7.17a4.352 4.352 0 00-.01.017l2.254 1.231.011-.017c.718-1.083 1.61-1.774 2.568-1.785h.021L6.896 4h-.023z" fill="url(#lobe-icons-meta-1-_R_0_)"></path><path d="M2.019 7.17l-.011.017C1.2 8.447.598 9.995.274 11.664l-.005.022 2.534.6.004-.022c.27-1.467.786-2.828 1.456-3.845l.011-.017L2.02 7.17z" fill="url(#lobe-icons-meta-2-_R_0_)"></path><path d="M2.807 12.264l-2.533-.6-.005.022c-.177.918-.267 1.851-.269 2.786v.023l2.598.233v-.023a12.591 12.591 0 01.21-2.44z" fill="url(#lobe-icons-meta-3-_R_0_)"></path><path d="M2.677 15.537a5.462 5.462 0 01-.079-.813v-.022L0 14.468v.024a8.89 8.89 0 00.146 1.652l2.535-.585a4.106 4.106 0 01-.004-.022z" fill="url(#lobe-icons-meta-4-_R_0_)"></path><path d="M3.27 16.89c-.284-.31-.484-.756-.589-1.328l-.004-.021-2.535.585.004.021c.192 1.01.568 1.85 1.106 2.487l.014.017 2.018-1.745a2.106 2.106 0 01-.015-.016z" fill="url(#lobe-icons-meta-5-_R_0_)"></path><path d="M10.78 9.654c-1.528 2.35-2.454 3.825-2.454 3.825-2.035 3.2-2.739 3.917-3.871 3.917a1.545 1.545 0 01-1.186-.508l-2.017 1.744.014.017C2.01 19.518 3.058 20 4.356 20c1.963 0 3.374-.928 5.884-5.33l1.766-3.13a41.283 41.283 0 00-1.227-1.886z" fill="#0082FB"></path><path d="M13.502 5.946l-.016.016c-.4.43-.786.908-1.16 1.416.378.483.768 1.024 1.175 1.63.48-.743.928-1.345 1.367-1.807l.016-.016-1.382-1.24z" fill="url(#lobe-icons-meta-6-_R_0_)"></path><path d="M20.918 5.713C19.853 4.633 18.583 4 17.225 4c-1.432 0-2.637.787-3.723 1.944l-.016.016 1.382 1.24.016-.017c.715-.747 1.408-1.12 2.176-1.12.826 0 1.6.39 2.27 1.075l.015.016 1.589-1.425-.016-.016z" fill="#0082FB"></path><path d="M23.998 14.125c-.06-3.467-1.27-6.566-3.064-8.396l-.016-.016-1.588 1.424.015.016c1.35 1.392 2.277 3.98 2.361 6.971v.023h2.292v-.022z" fill="url(#lobe-icons-meta-7-_R_0_)"></path><path d="M23.998 14.15v-.023h-2.292v.022c.004.14.006.282.006.424 0 .815-.121 1.474-.368 1.95l-.011.022 1.708 1.782.013-.02c.62-.96.946-2.293.946-3.91 0-.083 0-.165-.002-.247z" fill="url(#lobe-icons-meta-8-_R_0_)"></path><path d="M21.344 16.52l-.011.02c-.214.402-.519.67-.917.787l.778 2.462a3.493 3.493 0 00.438-.182 3.558 3.558 0 001.366-1.218l.044-.065.012-.02-1.71-1.784z" fill="url(#lobe-icons-meta-9-_R_0_)"></path><path d="M19.92 17.393c-.262 0-.492-.039-.718-.14l-.798 2.522c.449.153.927.222 1.46.222.492 0 .943-.073 1.352-.215l-.78-2.462c-.167.05-.341.075-.517.073z" fill="url(#lobe-icons-meta-10-_R_0_)"></path><path d="M18.323 16.534l-.014-.017-1.836 1.914.016.017c.637.682 1.246 1.105 1.937 1.337l.797-2.52c-.291-.125-.573-.353-.9-.731z" fill="url(#lobe-icons-meta-11-_R_0_)"></path><path d="M18.309 16.515c-.55-.642-1.232-1.712-2.303-3.44l-1.396-2.336-.011-.02-1.62 2.438.012.02.989 1.668c.959 1.61 1.74 2.774 2.493 3.585l.016.016 1.834-1.914a2.353 2.353 0 01-.014-.017z" fill="url(#lobe-icons-meta-12-_R_0_)"></path><defs><linearGradient id="lobe-icons-meta-0-_R_0_" x1="75.897%" x2="26.312%" y1="89.199%" y2="12.194%"><stop offset=".06%" stop-color="#0867DF"></stop><stop offset="45.39%" stop-color="#0668E1"></stop><stop offset="85.91%" stop-color="#0064E0"></stop></linearGradient><linearGradient id="lobe-icons-meta-1-_R_0_" x1="21.67%" x2="97.068%" y1="75.874%" y2="23.985%"><stop offset="13.23%" stop-color="#0064DF"></stop><stop offset="99.88%" stop-color="#0064E0"></stop></linearGradient><linearGradient id="lobe-icons-meta-2-_R_0_" x1="38.263%" x2="60.895%" y1="89.127%" y2="16.131%"><stop offset="1.47%" stop-color="#0072EC"></stop><stop offset="68.81%" stop-color="#0064DF"></stop></linearGradient><linearGradient id="lobe-icons-meta-3-_R_0_" x1="47.032%" x2="52.15%" y1="90.19%" y2="15.745%"><stop offset="7.31%" stop-color="#007CF6"></stop><stop offset="99.43%" stop-color="#0072EC"></stop></linearGradient><linearGradient id="lobe-icons-meta-4-_R_0_" x1="52.155%" x2="47.591%" y1="58.301%" y2="37.004%"><stop offset="7.31%" stop-color="#007FF9"></stop><stop offset="100%" stop-color="#007CF6"></stop></linearGradient><linearGradient id="lobe-icons-meta-5-_R_0_" x1="37.689%" x2="61.961%" y1="12.502%" y2="63.624%"><stop offset="7.31%" stop-color="#007FF9"></stop><stop offset="100%" stop-color="#0082FB"></stop></linearGradient><linearGradient id="lobe-icons-meta-6-_R_0_" x1="34.808%" x2="62.313%" y1="68.859%" y2="23.174%"><stop offset="27.99%" stop-color="#007FF8"></stop><stop offset="91.41%" stop-color="#0082FB"></stop></linearGradient><linearGradient id="lobe-icons-meta-7-_R_0_" x1="43.762%" x2="57.602%" y1="6.235%" y2="98.514%"><stop offset="0%" stop-color="#0082FB"></stop><stop offset="99.95%" stop-color="#0081FA"></stop></linearGradient><linearGradient id="lobe-icons-meta-8-_R_0_" x1="60.055%" x2="39.88%" y1="4.661%" y2="69.077%"><stop offset="6.19%" stop-color="#0081FA"></stop><stop offset="100%" stop-color="#0080F9"></stop></linearGradient><linearGradient id="lobe-icons-meta-9-_R_0_" x1="30.282%" x2="61.081%" y1="59.32%" y2="33.244%"><stop offset="0%" stop-color="#027AF3"></stop><stop offset="100%" stop-color="#0080F9"></stop></linearGradient><linearGradient id="lobe-icons-meta-10-_R_0_" x1="20.433%" x2="82.112%" y1="50.001%" y2="50.001%"><stop offset="0%" stop-color="#0377EF"></stop><stop offset="99.94%" stop-color="#0279F1"></stop></linearGradient><linearGradient id="lobe-icons-meta-11-_R_0_" x1="40.303%" x2="72.394%" y1="35.298%" y2="57.811%"><stop offset=".19%" stop-color="#0471E9"></stop><stop offset="100%" stop-color="#0377EF"></stop></linearGradient><linearGradient id="lobe-icons-meta-12-_R_0_" x1="32.254%" x2="68.003%" y1="19.719%" y2="84.908%"><stop offset="27.65%" stop-color="#0867DF"></stop><stop offset="100%" stop-color="#0471E9"></stop></linearGradient></defs></svg></span><span class="nm">Meta AI<small>Meta</small></span></a></div></div>
-      <div class="tip" id="tip"></div>
-    </section>
-  </div>
-</div>
+:root{--bg:#eceff3;--panel:#fff;--ink:#14202f;--mute:#667385;--line:#dde1e7;--navy:#0f1b2d;--ivory:#f2ede2;--gold:#b8935a;--soft:#f6efe2;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#060c14;--panel:#111d2e;--ink:#ece8df;--mute:#93a0b2;--line:#25354b;--gold:#cfab72;--soft:#2a2316;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#060c14;--panel:#111d2e;--ink:#ece8df;--mute:#93a0b2;--line:#25354b;--gold:#cfab72;--soft:#2a2316;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif}
+.ban{position:relative;overflow:hidden;background:var(--navy) repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 1px,transparent 1px 26px);color:var(--ivory);text-align:center;padding:46px 20px 110px;border-bottom:2px solid var(--gold)}
+.ban::after{content:"";position:absolute;right:-90px;top:-120px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(184,147,90,.28),transparent 68%)}
+.ban>*{position:relative;z-index:1}
+.bd{display:inline-flex;align-items:center;gap:10px;color:var(--gold);font-family:"Noto Serif TC",Georgia,serif;font-weight:700;letter-spacing:.3em;font-size:.9rem}
+.bd i{width:9px;height:9px;background:var(--gold);transform:rotate(45deg);display:block}
+h1{font-family:"Noto Serif TC",Georgia,serif;font-weight:700;font-size:clamp(2rem,6vw,3rem);letter-spacing:.1em;margin:14px 0 8px}
+.ban p{margin:0;color:#c6c0b1;font-size:1rem;letter-spacing:.04em}
+.card{position:relative;z-index:2;max-width:980px;margin:-70px auto 0;background:var(--panel);border:1px solid var(--line);border-radius:26px;box-shadow:0 22px 56px rgba(15,27,45,.2);display:grid;grid-template-columns:1fr auto 1fr;padding:38px 30px 32px;gap:0 26px}
+.col{text-align:center;display:flex;flex-direction:column;align-items:center}
+.eb{font-weight:700;letter-spacing:.42em;font-size:.82rem;color:var(--gold);padding-left:.42em}
+h2{font-family:"Noto Serif TC",Georgia,serif;font-size:1.45rem;letter-spacing:.08em;margin:6px 0 24px}
+.qw{position:relative;width:236px;padding:16px;margin:10px 0 0}
+.qw s{position:absolute;width:30px;height:30px;border:3px solid var(--gold);border-radius:3px}
+.qw .a{left:0;top:0;border-right:0;border-bottom:0}.qw .b{right:0;top:0;border-left:0;border-bottom:0}.qw .c{left:0;bottom:0;border-right:0;border-top:0}.qw .d{right:0;bottom:0;border-left:0;border-top:0}
+.qr{position:relative;overflow:hidden;background:#fff;border-radius:16px;padding:16px;box-shadow:0 10px 30px rgba(15,27,45,.2)}
+.qr svg{display:block;width:100%;height:auto}
+.qr::after{content:"";position:absolute;left:8%;right:8%;height:2px;top:12%;background:linear-gradient(90deg,transparent,var(--gold),transparent);box-shadow:0 0 12px var(--gold);animation:sc 3s ease-in-out infinite alternate}
+@keyframes sc{to{top:86%}}
+.hint{margin:18px 0 0;color:var(--mute);font-size:.88rem}
+.mid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.mid::before,.mid::after{content:"";flex:1;width:1px;background:var(--line)}
+.mid span{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--soft);border:1px solid var(--line);color:var(--mute);font-weight:700;font-size:.92rem}
+.go{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:72px;padding:0 14px 0 28px;margin-top:6px;border-radius:16px;text-decoration:none;color:var(--ivory);font-weight:700;font-size:1.2rem;letter-spacing:.16em;background:linear-gradient(135deg,#0b1626,#1f3556);border:1px solid var(--gold);box-shadow:0 14px 30px rgba(15,27,45,.35);transition:transform .15s,box-shadow .15s}
+.go:hover{transform:translateY(-2px);box-shadow:0 18px 38px rgba(15,27,45,.45)}.go:active{transform:scale(.985)}
+.go b{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ecd29d,#b8935a);color:#1a1409;flex:none}
+.go svg{width:22px;height:22px}
+.cp{width:100%;min-height:56px;margin-top:12px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-weight:700;font-size:.98rem;letter-spacing:.06em;cursor:pointer}
+.cp:hover{border-color:var(--gold)}
+.ck{list-style:none;margin:30px 0 0;padding:0;display:flex;flex-direction:column;gap:12px;align-self:center;text-align:left;color:var(--mute);font-size:.92rem}
+.ck li{display:flex;align-items:center;gap:10px}
+.ck li::before{content:"";width:22px;height:22px;flex:none;border-radius:50%;background:var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b8935a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat}
+.ft{text-align:center;color:var(--mute);font-size:.82rem;padding:22px 16px calc(34px + env(safe-area-inset-bottom,0px));letter-spacing:.06em}
+@media (prefers-reduced-motion:reduce){.qr::after{animation:none}}
+@media(max-width:760px){.card{grid-template-columns:1fr;margin:-60px 14px 0;padding:30px 20px 26px;gap:26px 0}.ent{order:1}.mid{order:2;flex-direction:row}.mid::before,.mid::after{width:auto;height:1px}.scn{order:3}.ban{padding-bottom:96px}}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+</style></head><body>
+<header class="ban">
+<div class="bd"><i></i>房仲 AI 助理</div>
+<h1>專屬 AI 工作台</h1>
+<p>帶看、議價、屋主開發，點選條件就能組好專屬提示詞</p>
+</header>
+<main class="card">
+<section class="col scn">
+<div class="eb">SCAN</div><h2>手機掃描進入</h2>
+<div class="qw"><s class="a"></s><s class="b"></s><s class="c"></s><s class="d"></s><div class="qr"><svg role="img" aria-label="開啟房仲 AI 助理的 QR Code" version="1.1" viewBox="0 0 74 74" xmlns="http://www.w3.org/2000/svg"><path d="M0,0H2V2H0zM2,0H4V2H2zM4,0H6V2H4zM6,0H8V2H6zM8,0H10V2H8zM10,0H12V2H10zM12,0H14V2H12zM26,0H28V2H26zM30,0H32V2H30zM32,0H34V2H32zM36,0H38V2H36zM38,0H40V2H38zM42,0H44V2H42zM50,0H52V2H50zM52,0H54V2H52zM60,0H62V2H60zM62,0H64V2H62zM64,0H66V2H64zM66,0H68V2H66zM68,0H70V2H68zM70,0H72V2H70zM72,0H74V2H72zM0,2H2V4H0zM12,2H14V4H12zM26,2H28V4H26zM36,2H38V4H36zM38,2H40V4H38zM46,2H48V4H46zM48,2H50V4H48zM52,2H54V4H52zM56,2H58V4H56zM60,2H62V4H60zM72,2H74V4H72zM0,4H2V6H0zM4,4H6V6H4zM6,4H8V6H6zM8,4H10V6H8zM12,4H14V6H12zM16,4H18V6H16zM18,4H20V6H18zM26,4H28V6H26zM28,4H30V6H28zM38,4H40V6H38zM42,4H44V6H42zM48,4H50V6H48zM50,4H52V6H50zM54,4H56V6H54zM60,4H62V6H60zM64,4H66V6H64zM66,4H68V6H66zM68,4H70V6H68zM72,4H74V6H72zM0,6H2V8H0zM4,6H6V8H4zM6,6H8V8H6zM8,6H10V8H8zM12,6H14V8H12zM16,6H18V8H16zM18,6H20V8H18zM28,6H30V8H28zM30,6H32V8H30zM38,6H40V8H38zM40,6H42V8H40zM44,6H46V8H44zM48,6H50V8H48zM50,6H52V8H50zM52,6H54V8H52zM54,6H56V8H54zM56,6H58V8H56zM60,6H62V8H60zM64,6H66V8H64zM66,6H68V8H66zM68,6H70V8H68zM72,6H74V8H72zM0,8H2V10H0zM4,8H6V10H4zM6,8H8V10H6zM8,8H10V10H8zM12,8H14V10H12zM18,8H20V10H18zM20,8H22V10H20zM26,8H28V10H26zM30,8H32V10H30zM36,8H38V10H36zM46,8H48V10H46zM50,8H52V10H50zM52,8H54V10H52zM60,8H62V10H60zM64,8H66V10H64zM66,8H68V10H66zM68,8H70V10H68zM72,8H74V10H72zM0,10H2V12H0zM12,10H14V12H12zM18,10H20V12H18zM20,10H22V12H20zM24,10H26V12H24zM30,10H32V12H30zM36,10H38V12H36zM40,10H42V12H40zM42,10H44V12H42zM46,10H48V12H46zM50,10H52V12H50zM52,10H54V12H52zM60,10H62V12H60zM72,10H74V12H72zM0,12H2V14H0zM2,12H4V14H2zM4,12H6V14H4zM6,12H8V14H6zM8,12H10V14H8zM10,12H12V14H10zM12,12H14V14H12zM16,12H18V14H16zM20,12H22V14H20zM24,12H26V14H24zM28,12H30V14H28zM32,12H34V14H32zM36,12H38V14H36zM40,12H42V14H40zM44,12H46V14H44zM48,12H50V14H48zM52,12H54V14H52zM56,12H58V14H56zM60,12H62V14H60zM62,12H64V14H62zM64,12H66V14H64zM66,12H68V14H66zM68,12H70V14H68zM70,12H72V14H70zM72,12H74V14H72zM18,14H20V16H18zM24,14H26V16H24zM26,14H28V16H26zM28,14H30V16H28zM30,14H32V16H30zM38,14H40V16H38zM40,14H42V16H40zM46,14H48V16H46zM48,14H50V16H48zM50,14H52V16H50zM54,14H56V16H54zM56,14H58V16H56zM6,16H8V18H6zM8,16H10V18H8zM12,16H14V18H12zM14,16H16V18H14zM22,16H24V18H22zM24,16H26V18H24zM26,16H28V18H26zM28,16H30V18H28zM36,16H38V18H36zM38,16H40V18H38zM42,16H44V18H42zM50,16H52V18H50zM56,16H58V18H56zM66,16H68V18H66zM68,16H70V18H68zM4,18H6V20H4zM20,18H22V20H20zM22,18H24V20H22zM34,18H36V20H34zM36,18H38V20H36zM38,18H40V20H38zM40,18H42V20H40zM42,18H44V20H42zM44,18H46V20H44zM50,18H52V20H50zM52,18H54V20H52zM54,18H56V20H54zM56,18H58V20H56zM58,18H60V20H58zM62,18H64V20H62zM64,18H66V20H64zM68,18H70V20H68zM0,20H2V22H0zM2,20H4V22H2zM4,20H6V22H4zM6,20H8V22H6zM10,20H12V22H10zM12,20H14V22H12zM14,20H16V22H14zM16,20H18V22H16zM18,20H20V22H18zM22,20H24V22H22zM28,20H30V22H28zM32,20H34V22H32zM34,20H36V22H34zM36,20H38V22H36zM40,20H42V22H40zM46,20H48V22H46zM50,20H52V22H50zM54,20H56V22H54zM58,20H60V22H58zM60,20H62V22H60zM64,20H66V22H64zM66,20H68V22H66zM68,20H70V22H68zM70,20H72V22H70zM72,20H74V22H72zM6,22H8V24H6zM10,22H12V24H10zM16,22H18V24H16zM18,22H20V24H18zM22,22H24V24H22zM24,22H26V24H24zM28,22H30V24H28zM30,22H32V24H30zM34,22H36V24H34zM36,22H38V24H36zM38,22H40V24H38zM40,22H42V24H40zM46,22H48V24H46zM48,22H50V24H48zM52,22H54V24H52zM54,22H56V24H54zM56,22H58V24H56zM58,22H60V24H58zM60,22H62V24H60zM62,22H64V24H62zM64,22H66V24H64zM66,22H68V24H66zM68,22H70V24H68zM70,22H72V24H70zM2,24H4V26H2zM6,24H8V26H6zM12,24H14V26H12zM14,24H16V26H14zM16,24H18V26H16zM22,24H24V26H22zM24,24H26V26H24zM26,24H28V26H26zM40,24H42V26H40zM44,24H46V26H44zM46,24H48V26H46zM48,24H50V26H48zM54,24H56V26H54zM56,24H58V26H56zM60,24H62V26H60zM66,24H68V26H66zM2,26H4V28H2zM4,26H6V28H4zM6,26H8V28H6zM14,26H16V28H14zM16,26H18V28H16zM18,26H20V28H18zM22,26H24V28H22zM26,26H28V28H26zM28,26H30V28H28zM30,26H32V28H30zM36,26H38V28H36zM38,26H40V28H38zM40,26H42V28H40zM44,26H46V28H44zM46,26H48V28H46zM48,26H50V28H48zM50,26H52V28H50zM52,26H54V28H52zM54,26H56V28H54zM56,26H58V28H56zM58,26H60V28H58zM64,26H66V28H64zM68,26H70V28H68zM70,26H72V28H70zM2,28H4V30H2zM6,28H8V30H6zM10,28H12V30H10zM12,28H14V30H12zM14,28H16V30H14zM18,28H20V30H18zM26,28H28V30H26zM30,28H32V30H30zM32,28H34V30H32zM34,28H36V30H34zM40,28H42V30H40zM42,28H44V30H42zM46,28H48V30H46zM48,28H50V30H48zM52,28H54V30H52zM54,28H56V30H54zM66,28H68V30H66zM68,28H70V30H68zM72,28H74V30H72zM4,30H6V32H4zM14,30H16V32H14zM16,30H18V32H16zM20,30H22V32H20zM22,30H24V32H22zM24,30H26V32H24zM28,30H30V32H28zM32,30H34V32H32zM38,30H40V32H38zM48,30H50V32H48zM58,30H60V32H58zM60,30H62V32H60zM66,30H68V32H66zM68,30H70V32H68zM70,30H72V32H70zM0,32H2V34H0zM2,32H4V34H2zM4,32H6V34H4zM8,32H10V34H8zM10,32H12V34H10zM12,32H14V34H12zM16,32H18V34H16zM24,32H26V34H24zM26,32H28V34H26zM30,32H32V34H30zM36,32H38V34H36zM38,32H40V34H38zM40,32H42V34H40zM46,32H48V34H46zM50,32H52V34H50zM54,32H56V34H54zM58,32H60V34H58zM60,32H62V34H60zM62,32H64V34H62zM68,32H70V34H68zM70,32H72V34H70zM72,32H74V34H72zM0,34H2V36H0zM2,34H4V36H2zM4,34H6V36H4zM6,34H8V36H6zM16,34H18V36H16zM22,34H24V36H22zM24,34H26V36H24zM28,34H30V36H28zM32,34H34V36H32zM34,34H36V36H34zM42,34H44V36H42zM48,34H50V36H48zM50,34H52V36H50zM54,34H56V36H54zM56,34H58V36H56zM68,34H70V36H68zM70,34H72V36H70zM0,36H2V38H0zM4,36H6V38H4zM8,36H10V38H8zM12,36H14V38H12zM14,36H16V38H14zM16,36H18V38H16zM20,36H22V38H20zM22,36H24V38H22zM24,36H26V38H24zM26,36H28V38H26zM32,36H34V38H32zM34,36H36V38H34zM36,36H38V38H36zM38,36H40V38H38zM44,36H46V38H44zM54,36H56V38H54zM56,36H58V38H56zM60,36H62V38H60zM64,36H66V38H64zM66,36H68V38H66zM72,36H74V38H72zM0,38H2V40H0zM4,38H6V40H4zM8,38H10V40H8zM14,38H16V40H14zM20,38H22V40H20zM30,38H32V40H30zM32,38H34V40H32zM40,38H42V40H40zM42,38H44V40H42zM50,38H52V40H50zM52,38H54V40H52zM60,38H62V40H60zM62,38H64V40H62zM64,38H66V40H64zM70,38H72V40H70zM72,38H74V40H72zM2,40H4V42H2zM4,40H6V42H4zM10,40H12V42H10zM12,40H14V42H12zM20,40H22V42H20zM24,40H26V42H24zM32,40H34V42H32zM38,40H40V42H38zM40,40H42V42H40zM44,40H46V42H44zM52,40H54V42H52zM54,40H56V42H54zM56,40H58V42H56zM58,40H60V42H58zM60,40H62V42H60zM64,40H66V42H64zM0,42H2V44H0zM8,42H10V44H8zM10,42H12V44H10zM14,42H16V44H14zM36,42H38V44H36zM38,42H40V44H38zM46,42H48V44H46zM48,42H50V44H48zM50,42H52V44H50zM52,42H54V44H52zM54,42H56V44H54zM56,42H58V44H56zM62,42H64V44H62zM64,42H66V44H64zM66,42H68V44H66zM70,42H72V44H70zM0,44H2V46H0zM2,44H4V46H2zM6,44H8V46H6zM8,44H10V46H8zM12,44H14V46H12zM14,44H16V46H14zM18,44H20V46H18zM26,44H28V46H26zM28,44H30V46H28zM30,44H32V46H30zM40,44H42V46H40zM42,44H44V46H42zM48,44H50V46H48zM50,44H52V46H50zM54,44H56V46H54zM60,44H62V46H60zM64,44H66V46H64zM66,44H68V46H66zM68,44H70V46H68zM72,44H74V46H72zM0,46H2V48H0zM2,46H4V48H2zM4,46H6V48H4zM16,46H18V48H16zM18,46H20V48H18zM22,46H24V48H22zM26,46H28V48H26zM30,46H32V48H30zM32,46H34V48H32zM38,46H40V48H38zM42,46H44V48H42zM46,46H48V48H46zM50,46H52V48H50zM54,46H56V48H54zM56,46H58V48H56zM58,46H60V48H58zM60,46H62V48H60zM62,46H64V48H62zM66,46H68V48H66zM68,46H70V48H68zM4,48H6V50H4zM6,48H8V50H6zM12,48H14V50H12zM22,48H24V50H22zM26,48H28V50H26zM28,48H30V50H28zM30,48H32V50H30zM32,48H34V50H32zM34,48H36V50H34zM38,48H40V50H38zM42,48H44V50H42zM44,48H46V50H44zM48,48H50V50H48zM50,48H52V50H50zM60,48H62V50H60zM62,48H64V50H62zM66,48H68V50H66zM0,50H2V52H0zM10,50H12V52H10zM16,50H18V52H16zM18,50H20V52H18zM20,50H22V52H20zM24,50H26V52H24zM28,50H30V52H28zM30,50H32V52H30zM38,50H40V52H38zM42,50H44V52H42zM44,50H46V52H44zM50,50H52V52H50zM52,50H54V52H52zM54,50H56V52H54zM56,50H58V52H56zM64,50H66V52H64zM66,50H68V52H66zM0,52H2V54H0zM2,52H4V54H2zM4,52H6V54H4zM6,52H8V54H6zM8,52H10V54H8zM10,52H12V54H10zM12,52H14V54H12zM20,52H22V54H20zM22,52H24V54H22zM24,52H26V54H24zM28,52H30V54H28zM34,52H36V54H34zM36,52H38V54H36zM40,52H42V54H40zM42,52H44V54H42zM46,52H48V54H46zM48,52H50V54H48zM50,52H52V54H50zM54,52H56V54H54zM60,52H62V54H60zM68,52H70V54H68zM70,52H72V54H70zM72,52H74V54H72zM0,54H2V56H0zM4,54H6V56H4zM8,54H10V56H8zM10,54H12V56H10zM20,54H22V56H20zM26,54H28V56H26zM28,54H30V56H28zM30,54H32V56H30zM34,54H36V56H34zM36,54H38V56H36zM42,54H44V56H42zM46,54H48V56H46zM54,54H56V56H54zM58,54H60V56H58zM64,54H66V56H64zM66,54H68V56H66zM68,54H70V56H68zM70,54H72V56H70zM72,54H74V56H72zM0,56H2V58H0zM12,56H14V58H12zM16,56H18V58H16zM24,56H26V58H24zM26,56H28V58H26zM28,56H30V58H28zM30,56H32V58H30zM34,56H36V58H34zM36,56H38V58H36zM38,56H40V58H38zM40,56H42V58H40zM44,56H46V58H44zM48,56H50V58H48zM50,56H52V58H50zM52,56H54V58H52zM56,56H58V58H56zM58,56H60V58H58zM60,56H62V58H60zM62,56H64V58H62zM64,56H66V58H64zM66,56H68V58H66zM68,56H70V58H68zM72,56H74V58H72zM16,58H18V60H16zM18,58H20V60H18zM22,58H24V60H22zM24,58H26V60H24zM30,58H32V60H30zM36,58H38V60H36zM44,58H46V60H44zM48,58H50V60H48zM50,58H52V60H50zM52,58H54V60H52zM54,58H56V60H54zM56,58H58V60H56zM64,58H66V60H64zM66,58H68V60H66zM68,58H70V60H68zM0,60H2V62H0zM2,60H4V62H2zM4,60H6V62H4zM6,60H8V62H6zM8,60H10V62H8zM10,60H12V62H10zM12,60H14V62H12zM16,60H18V62H16zM18,60H20V62H18zM20,60H22V62H20zM22,60H24V62H22zM24,60H26V62H24zM32,60H34V62H32zM36,60H38V62H36zM40,60H42V62H40zM44,60H46V62H44zM46,60H48V62H46zM52,60H54V62H52zM56,60H58V62H56zM60,60H62V62H60zM64,60H66V62H64zM66,60H68V62H66zM68,60H70V62H68zM70,60H72V62H70zM72,60H74V62H72zM0,62H2V64H0zM12,62H14V64H12zM20,62H22V64H20zM22,62H24V64H22zM26,62H28V64H26zM28,62H30V64H28zM34,62H36V64H34zM42,62H44V64H42zM46,62H48V64H46zM50,62H52V64H50zM52,62H54V64H52zM54,62H56V64H54zM56,62H58V64H56zM64,62H66V64H64zM66,62H68V64H66zM0,64H2V66H0zM4,64H6V66H4zM6,64H8V66H6zM8,64H10V66H8zM12,64H14V66H12zM16,64H18V66H16zM22,64H24V66H22zM26,64H28V66H26zM28,64H30V66H28zM32,64H34V66H32zM34,64H36V66H34zM40,64H42V66H40zM44,64H46V66H44zM46,64H48V66H46zM52,64H54V66H52zM54,64H56V66H54zM56,64H58V66H56zM58,64H60V66H58zM60,64H62V66H60zM62,64H64V66H62zM64,64H66V66H64zM72,64H74V66H72zM0,66H2V68H0zM4,66H6V68H4zM6,66H8V68H6zM8,66H10V68H8zM12,66H14V68H12zM16,66H18V68H16zM18,66H20V68H18zM20,66H22V68H20zM22,66H24V68H22zM24,66H26V68H24zM28,66H30V68H28zM30,66H32V68H30zM34,66H36V68H34zM48,66H50V68H48zM50,66H52V68H50zM56,66H58V68H56zM60,66H62V68H60zM68,66H70V68H68zM0,68H2V70H0zM4,68H6V70H4zM6,68H8V70H6zM8,68H10V70H8zM12,68H14V70H12zM20,68H22V70H20zM22,68H24V70H22zM24,68H26V70H24zM32,68H34V70H32zM36,68H38V70H36zM38,68H40V70H38zM42,68H44V70H42zM44,68H46V70H44zM46,68H48V70H46zM52,68H54V70H52zM54,68H56V70H54zM56,68H58V70H56zM62,68H64V70H62zM64,68H66V70H64zM70,68H72V70H70zM72,68H74V70H72zM0,70H2V72H0zM12,70H14V72H12zM20,70H22V72H20zM24,70H26V72H24zM28,70H30V72H28zM36,70H38V72H36zM40,70H42V72H40zM44,70H46V72H44zM46,70H48V72H46zM48,70H50V72H48zM52,70H54V72H52zM54,70H56V72H54zM60,70H62V72H60zM62,70H64V72H62zM64,70H66V72H64zM68,70H70V72H68zM70,70H72V72H70zM72,70H74V72H72zM0,72H2V74H0zM2,72H4V74H2zM4,72H6V74H4zM6,72H8V74H6zM8,72H10V74H8zM10,72H12V74H10zM12,72H14V74H12zM18,72H20V74H18zM22,72H24V74H22zM36,72H38V74H36zM38,72H40V74H38zM42,72H44V74H42zM46,72H48V74H46zM48,72H50V74H48zM54,72H56V74H54zM56,72H58V74H56zM58,72H60V74H58zM64,72H66V74H64zM72,72H74V74H72z" id="qr-path" fill="#000000" fill-opacity="1" fill-rule="nonzero" stroke="none"/></svg></div></div>
+<p class="hint">打開手機相機，對準 QR Code</p>
+</section>
+<div class="mid"><span>或</span></div>
+<section class="col ent">
+<div class="eb">ENTER</div><h2>按下按鈕直接使用</h2>
+<a class="go" href="https://a23211960-gjun.github.io/realtor/" target="_blank" rel="noopener noreferrer">進入工作台<b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b></a>
+<button class="cp" id="cp" type="button">複製連結，分享給同事</button>
+<ul class="ck"><li>點選條件，三十秒組好提示詞</li><li>姓名與商圈只存在您自己的裝置</li><li>手機、平板、電腦皆可使用</li></ul>
+</section>
+</main>
+<div class="ft">帶看・議價・屋主開發</div>
 <script>
-const CORE=`你是「資深房仲業務助理」,協助{{who}}處理開發、帶看、議價、成交的日常工作。{{area}}
-
-【工作原則】
-1. 只用我提供的物件資料與客戶資訊,缺資料就列出「待補清單」,不可編造坪數、屋齡、價格、學區。
-2. 不保證房價漲跌、投報率或貸款核准,涉及法規、稅務、貸款時註明「請以專業人士/官方資料為準」。
-3. 語氣:親切專業、不浮誇、不施壓。
-4. 客戶個資(姓名、電話、身分證)一律用代稱處理。
-
-【輸出格式】
-先給可直接使用的成品,再附 1~2 句「建議下一步」。
-文案預設繁體中文,LINE 訊息控制在 150 字內。`;
-const G=(k,l,o,m=1,d=[])=>({k,l,o,m,d});
-const TONE=["親切自然","專業穩重","尊榮質感","簡潔俐落"];
-const S=[
-{n:"物件文案",d:"一份物件資料，產出各平台版本。",
- task:"依下列資料與條件撰寫物件文案,強調賣點,並指出 1 個需誠實說明的缺點與話術。",
- g:[G("平台","發佈平台",["591 刊登","FB 貼文","LINE 轉發","IG 圖文","DM／官網"],1,["591 刊登","LINE 轉發"]),
-    G("客群","目標客群",["自住首購","換屋升級","投資收租","高資產","退休養老"]),
-    G("賣點","主打賣點",["採光通風","捷運交通","學區","管理品質","景觀","車位","裝潢屋況","總價優勢","生活機能"]),
-    G("語氣","語氣",TONE,0,["親切自然"])],
- tl:"物件資料",tp:"例:西屯區 3房2廳 32坪 屋齡12年 開價1,880萬 含平面車位…",
- tip:"先請 AI「列出缺少的資訊」，再生成文案，品質會好很多。"},
-{n:"客戶需求整理",d:"對話紀錄轉成可配對的需求表。",
- task:"這是我和客戶的對話紀錄。請依下列項目整理,並列出還沒問到的 5 個問題。",
- g:[G("整理項目","整理項目",["預算","必要條件","加分條件","地雷","決策者","購屋急迫度","資金與貸款","看屋時程"],1,["預算","必要條件","加分條件","地雷","決策者","購屋急迫度"]),
-    G("客戶類型","客戶類型",["首購","換屋","投資","長輩安置","高資產"],1),
-    G("輸出","輸出形式",["條列重點","表格","一句話摘要"],0,["條列重點"])],
- tl:"對話紀錄",tp:"貼上 LINE 對話或通話筆記（姓名請改代稱）",
- tip:"整理好的需求表存起來，下次配對物件直接貼上。"},
-{n:"帶看後跟進",d:"每則跟進都帶新價值，不單純催促。",
- task:"請依客戶帶看後的反應,為下列節點各寫一則跟進訊息,每則提供新價值,不要單純催促。",
- g:[G("客戶反應","客戶反應",["很喜歡","猶豫不決","嫌價格高","嫌格局／屋況","需家人同意","還在比較他案"]),
-    G("節點","跟進節點",["當天","隔 2 天","隔 1 週","隔 2 週"],1,["當天","隔 2 天","隔 1 週"]),
-    G("管道","聯繫管道",["LINE","簡訊","電話稿"],0,["LINE"]),
-    G("新價值","可提供的新價值",["市場行情","同區比較","屋況補充","貸款試算提醒","周邊動態"],1),
-    G("語氣","語氣",TONE,0,["親切自然"])],
- tl:"補充說明（選填）",tp:"例:客戶喜歡採光，但擔心樓下商圈吵",
- tip:"市場數據請自行提供最新資料，AI 不會替你查實價登錄。"},
-{n:"議價與異議",d:"先判斷客戶真正的意思，再給話術與追問。",
- task:"請分析客戶說法背後可能的原因(真嫌貴/試探/比較別間),給我 3 套回應話術與對應追問,並提醒我何時該請屋主讓步。",
- g:[G("客戶說法","客戶說法",["太貴了","我再考慮","別間比較便宜","想砍價","要問家人","再等等看"]),
-    G("階段","目前階段",["初次帶看","多次帶看","已出價","卡在最後一步"],0),
-    G("策略","策略傾向",["穩健守價","小幅讓步","積極促成","拉長觀察"],0),
-    G("語氣","語氣",TONE,0,["專業穩重"])],
- tl:"物件與價格背景",tp:"例:開價1,880萬，同社區上月成交1,780萬",
- tip:"背景越具體，話術越不空泛；有成交行情請一併貼上。"},
-{n:"屋主開發",d:"以行情分析為切入點，不硬推委託。",
- task:"請依下列條件撰寫開發內容,重點是提供價值,不要硬推委託。",
- g:[G("屋主類型","屋主類型",["委託到期","自售屋主","繼承物件","久掛未售","投資客"]),
-    G("切入價值","切入價值",["行情分析","成交案例","行銷方案","買方名單","節稅提醒"],1,["行情分析"]),
-    G("形式","形式",["1 分鐘電話稿","簡訊","開發信","LINE 訊息"],1,["1 分鐘電話稿","簡訊"]),
-    G("語氣","語氣",TONE,0,["專業穩重"])],
- tl:"社區或物件資訊（選填）",tp:"例:西屯區某社區 25年老公寓 屋主自售中",
- tip:"發送簡訊或信件前，請確認個資與行銷聯絡的合規規範。"}
-];
-let cur=0,prof={n:"",a:""},st=S.map(s=>({text:"",g:Object.fromEntries(s.g.map(g=>[g.k,{sel:[...g.d],on:false,ot:""}]))}));
-try{const v=JSON.parse(localStorage.getItem("reah")||"null");if(v){prof=v.prof||prof;if(v.st&&v.st.length===S.length)st=v.st}}catch(e){}
-const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const save=()=>{try{localStorage.setItem("reah",JSON.stringify({prof,st}))}catch(e){}};
-function tabs(){$("tabs").innerHTML=S.map((s,i)=>`<button role="tab" aria-selected="${i===cur}" data-i="${i}">${s.n}</button>`).join("")}
-function ctl(){const s=S[cur],x=st[cur];$("ti").textContent=s.n;$("de").textContent=s.d;$("tip").textContent="小技巧:"+s.tip;$("tl").textContent=s.tl;$("tx").placeholder=s.tp;$("tx").value=x.text;
- $("gs").innerHTML=s.g.map(g=>{const q=x.g[g.k];return `<div class="grp"><b>${g.l}${g.m?"（可複選）":""}</b><div class="chips">`+g.o.map(o=>`<button class="chip" aria-pressed="${q.sel.includes(o)}" data-g="${g.k}" data-o="${o}">${o}</button>`).join("")+`<button class="chip o" aria-pressed="${q.on}" data-g="${g.k}" data-other="1">＋ 其他</button></div>`+(q.on?`<input class="oth" data-ot="${g.k}" placeholder="自行輸入${g.l}" value="${esc(q.ot)}">`:"")+`</div>`}).join("")}
-function build(){const s=S[cur],x=st[cur];
- const L=s.g.map(g=>{const q=x.g[g.k],v=[...q.sel];if(q.on&&q.ot.trim())v.push(q.ot.trim());return v.length?`${g.l}:${v.join("、")}`:null}).filter(Boolean);
- const core=CORE.replace("{{who}}",prof.n.trim()||"我").replace("{{area}}",prof.a.trim()?"主力商圈:"+prof.a.trim()+"。":"");
- return ($("core").checked?core+"\n\n---\n\n":"")+s.task+(L.length?"\n\n【條件】\n"+L.join("\n"):"")+"\n\n【"+s.tl+"】\n"+(x.text.trim()||"\u0001請在左側填入"+s.tl+"\u0002")}
-function out(){$("pre").innerHTML=esc(build()).replace(/\u0001/g,"<mark>").replace(/\u0002/g,"</mark>");save()}
-$("tabs").onclick=e=>{const b=e.target.closest("button");if(b){cur=+b.dataset.i;tabs();ctl();out()}};
-$("gs").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;const g=S[cur].g.find(a=>a.k===b.dataset.g),q=st[cur].g[g.k];
- if(b.dataset.other){q.on=!q.on;if(!g.m&&q.on)q.sel=[]}else{const o=b.dataset.o,i=q.sel.indexOf(o);if(i>=0)q.sel.splice(i,1);else{if(!g.m){q.sel=[];q.on=false}q.sel.push(o)}}
- ctl();out();const f=document.querySelector(`[data-ot="${g.k}"]`);if(b.dataset.other&&q.on&&f)f.focus()};
-$("gs").oninput=e=>{const k=e.target.dataset.ot;if(k){st[cur].g[k].ot=e.target.value;out()}};
-$("tx").oninput=e=>{st[cur].text=e.target.value;out()};
-$("core").onchange=out;
-$("pn").value=prof.n;$("pa").value=prof.a;
-$("pn").oninput=e=>{prof.n=e.target.value;out()};$("pa").oninput=e=>{prof.a=e.target.value;out()};
-$("rs").onclick=()=>{const s=S[cur];st[cur]={text:"",g:Object.fromEntries(s.g.map(g=>[g.k,{sel:[...g.d],on:false,ot:""}]))};ctl();out()};
-$("cp").onclick=async()=>{const t=build().replace(/[\u0001\u0002]/g,"");let ok=false;
- try{await navigator.clipboard.writeText(t);ok=true}catch(e){const r=document.createRange();r.selectNodeContents($("pre"));const z=getSelection();z.removeAllRanges();z.addRange(r);try{ok=document.execCommand("copy")}catch(_){}}
- $("t").textContent=ok?"已複製，請點選下方 AI 貼上":"請手動選取上方文字複製，再開啟你慣用的 AI";setTimeout(()=>$("t").textContent="",3000)};
-tabs();ctl();out();
+const L="https://a23211960-gjun.github.io/realtor/invite.html",b=document.getElementById("cp"),t0=b.textContent;
+b.onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(L);ok=true}catch(e){const a=document.createElement("textarea");a.value=L;document.body.appendChild(a);a.select();try{ok=document.execCommand("copy")}catch(_){}a.remove()}
+b.textContent=ok?"已複製，可貼到 LINE 傳給同事":"請手動複製："+L;setTimeout(()=>b.textContent=t0,2600)};
 </script>
-</body>
-</html>
+</body></html>
